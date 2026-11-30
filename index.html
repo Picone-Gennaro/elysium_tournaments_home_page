@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tournament Information</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: white;
+        color: #222;
+    }
+
+    .language-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    button {
+        font-size: 24px;
+        padding: 8px 18px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: white;
+        cursor: pointer;
+    }
+
+    button.active {
+        border: 2px solid #333;
+        background: #eee;
+    }
+
+    .content {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="language-buttons">
+    <button id="itButton" class="active"
+            onclick="changeLanguage('it')">🇮🇹</button>
+
+    <button id="enButton"
+            onclick="changeLanguage('en')">🇬🇧</button>
+</div>
+
+<div class="content">
+
+    <section id="italian">
+        <h1>Benvenuti al torneo!</h1>
+        <p>Questa è la versione italiana della pagina.</p>
+        <h2>Informazioni</h2>
+        <p>Inserisci qui tutte le informazioni sul torneo.</p>
+    </section>
+
+    <section id="english" hidden>
+        <h1>Welcome to the tournament!</h1>
+        <p>This is the English version of the page.</p>
+        <h2>Information</h2>
+        <p>Insert all tournament information here.</p>
+    </section>
+
+</div>
+
+<script>
+function changeLanguage(language) {
+    const italian = language === 'it';
+
+    document.getElementById('italian').hidden = !italian;
+    document.getElementById('english').hidden = italian;
+
+    document.getElementById('itButton').classList.toggle(
+        'active', italian
+    );
+
+    document.getElementById('enButton').classList.toggle(
+        'active', !italian
+    );
+
+    document.documentElement.lang = language;
+}
+</script>
+
+</body>
+</html>
